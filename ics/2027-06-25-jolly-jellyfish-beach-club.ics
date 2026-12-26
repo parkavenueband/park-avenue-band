@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Park Avenue Band//Shows//EN
+BEGIN:VEVENT
+UID:2027-06-25-jolly-jellyfish-beach-club@parkavenueband.com
+DTSTAMP:20261226T203933Z
+DTSTART:20270625T200000Z
+DTEND:20270625T230000Z
+SUMMARY:Park Avenue Band — Jolly Jellyfish Beach Club
+LOCATION:Jolly Jellyfish Beach Club\, 9800 Coastal Hwy\, Ocean City\, MD 21842
+DESCRIPTION:4 – 7pm — Park Avenue Band at Jolly Jellyfish Beach Club\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+END:VCALENDAR

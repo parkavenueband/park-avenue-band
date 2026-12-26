@@ -245,7 +245,7 @@
   .show.tba .show-time{color:var(--champagne-dim); font-style:italic;}
   .show.special .venue{color:var(--gold-bright);}
 
-  /* Add-to-calendar button: rendered on upcoming cards only,
+  /* Add-to-calendar link: rendered on upcoming cards only,
      but displayed on phones only (see the media query below). */
   .cal-add{display:none;}
 
@@ -435,6 +435,9 @@
      tbd:     add  tbd:true  when the date isn't set yet — the date
               block shows "TBD" and the entry is left out of the
               search-engine event data; use date only for sort order
+   After any schedule change, regenerate the add-to-calendar
+   files in ics/ with generate-ics.js (kept with the site notes)
+   and commit them together with this file.
    ============================================================ */
 const SHOWS = [
   { date:"2023-06-03", venue:"Honi Honi Bar", city:"Deep Creek Lake, MD", time:"1:30pm" },
@@ -533,106 +536,18 @@ const SHOWS = [
 
   const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-  /* ---------- Add to calendar (button shows on phones only) ---------- */
+  /* ---------- Add to calendar (link shows on phones only) ----------
+     Each upcoming show with a firm date has a hosted calendar file
+     under ics/ — iOS Safari opens the add-to-calendar sheet for a
+     served .ics file, but only downloads one built on the spot.
+     The files are generated from SHOWS by generate-ics.js (kept
+     with the band's site notes); regenerate them after any
+     schedule change so the links below keep matching. */
   const CAL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.8h17"/><path d="M8 2.8V6M16 2.8V6"/><path d="M12 12.4v5.2M9.4 15h5.2"/></svg>';
 
-  // One clock token ("8pm", "12:30am", or a bare "6" borrowing a hint) → minutes after midnight.
-  function parseClock(tok, hint){
-    const m = String(tok).trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);
-    if (!m) return null;
-    let h = Number(m[1]);
-    const mer = (m[3] || hint || "").toLowerCase();
-    if (mer === "pm" && h < 12) h += 12;
-    if (mer === "am" && h === 12) h = 0;
-    return h * 60 + (m[2] ? Number(m[2]) : 0);
+  function icsHref(s){
+    return "ics/" + s.date + "-" + s.venue.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".ics";
   }
-
-  // A time string → { start, end } in minutes; end is null when only a start
-  // parses (e.g. "6pm – fireworks") and may pass 1440 when a show runs late.
-  function parseRange(time){
-    if (!time) return null;
-    const parts = time.split(/\s*[–-]\s*/);
-    const mer = parts.length > 1 ? (parts[1].match(/(am|pm)/i) || [])[1] : null;
-    const start = parseClock(parts[0], mer);
-    if (start === null) return null;
-    if (parts.length === 1) return { start:start, end:null };
-    const end = parseClock(parts[1], null);
-    if (end === null) return { start:start, end:null };
-    if (start >= end){
-      // A start that borrowed the end's meridiem may have overshot
-      // (e.g. "12 – 6pm" is fine, but flip first if it fixes the order);
-      // otherwise the show simply runs past midnight ("8pm – 12:30am").
-      if (!/(am|pm)/i.test(parts[0])){
-        const flipped = start >= 720 ? start - 720 : start + 720;
-        if (flipped < end) return { start:flipped, end:end };
-      }
-      return { start:start, end:end + 1440 };
-    }
-    return { start:start, end:end };
-  }
-
-  // A wall-clock time in America/New_York → its UTC stamp for the ICS file.
-  function etToUtc(y, mo, d, mins){
-    const day = new Date(Date.UTC(y, mo - 1, d + Math.floor(mins / 1440)));
-    const yy = day.getUTCFullYear(), mm = day.getUTCMonth() + 1, dd = day.getUTCDate();
-    const h = Math.floor((mins % 1440) / 60), mi = mins % 60;
-    let guess = Date.UTC(yy, mm - 1, dd, h, mi);
-    for (let i = 0; i < 3; i++){
-      const p = {};
-      new Intl.DateTimeFormat("en-US", { timeZone:"America/New_York", hour12:false,
-        year:"numeric", month:"2-digit", day:"2-digit",
-        hour:"2-digit", minute:"2-digit", second:"2-digit" })
-        .formatToParts(new Date(guess)).forEach(x => { p[x.type] = x.value; });
-      const rendered = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute, +p.second);
-      const want = Date.UTC(yy, mm - 1, dd, h, mi);
-      if (rendered === want) break;
-      guess += want - rendered;
-    }
-    const t = new Date(guess), pad = v => String(v).padStart(2, "0");
-    return t.getUTCFullYear() + pad(t.getUTCMonth() + 1) + pad(t.getUTCDate()) + "T"
-         + pad(t.getUTCHours()) + pad(t.getUTCMinutes()) + pad(t.getUTCSeconds()) + "Z";
-  }
-
-  const icsEsc = t => String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
-
-  function buildICS(s){
-    const [y, mo, d] = s.date.split("-").map(Number);
-    const pad = v => String(v).padStart(2, "0");
-    const range = parseRange(s.time);
-    let startLine, endLine;
-    if (range){
-      startLine = "DTSTART:" + etToUtc(y, mo, d, range.start);
-      endLine   = "DTEND:"   + etToUtc(y, mo, d, range.end === null ? range.start + 180 : range.end);
-    } else {
-      const nx = new Date(Date.UTC(y, mo - 1, d + 1));
-      startLine = "DTSTART;VALUE=DATE:" + y + pad(mo) + pad(d);
-      endLine   = "DTEND;VALUE=DATE:" + nx.getUTCFullYear() + pad(nx.getUTCMonth() + 1) + pad(nx.getUTCDate());
-    }
-    const loc = s.venue + (s.city ? ", " + s.city : "");
-    const desc = (s.time ? s.time + " — " : "") + "Park Avenue Band at " + s.venue
-               + (s.city ? ", " + s.city : "") + ". parkavenueband.com";
-    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Park Avenue Band//Shows//EN",
-      "BEGIN:VEVENT",
-      "UID:" + s.date + "-" + s.venue.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "@parkavenueband.com",
-      "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""),
-      startLine, endLine,
-      "SUMMARY:" + icsEsc("Park Avenue Band — " + s.venue),
-      "LOCATION:" + icsEsc(loc),
-      "DESCRIPTION:" + icsEsc(desc),
-      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-  }
-
-  function downloadICS(s){
-    const url = URL.createObjectURL(new Blob([buildICS(s)], { type:"text/calendar;charset=utf-8" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "park-avenue-band-" + s.date + ".ics";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-  }
-
   function card(s, past, idx){
     const [y,m,d] = s.date.split("-").map(Number);
     const dt = new Date(y, m-1, d);
@@ -646,7 +561,7 @@ const SHOWS = [
       + (s.note ? '<div class="note">' + esc(s.note) + '</div>' : '') + '</div>'
       + '<div class="show-time">' + (s.time ? esc(s.time) : "Details TBA")
       + (s.tickets ? '<div class="tickets"><a href="' + esc(s.tickets) + '" target="_blank" rel="noopener">Tickets →</a></div>' : '') + '</div>'
-      + ((past || s.tbd) ? '' : '<button type="button" class="cal-add" data-i="' + idx + '" aria-label="Add this show to your calendar">' + CAL_SVG + '</button>')
+      + ((past || s.tbd) ? '' : '<a class="cal-add" href="' + icsHref(s) + '" aria-label="Add this show to your calendar">' + CAL_SVG + '</a>')
       + '</div>';
   }
 
@@ -656,12 +571,6 @@ const SHOWS = [
   document.getElementById("upcoming-list").innerHTML =
     upcoming.length ? upcoming.map((s,i) => card(s,false,i)).join("")
                     : '<p class="list-note">New dates coming soon — check back.</p>';
-
-  document.querySelectorAll("#upcoming-list .cal-add").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      downloadICS(upcoming[Number(btn.getAttribute("data-i"))]);
-    });
-  });
 
   // Search-engine event data, generated from the same list above.
   const SITE_URL = "https://www.parkavenueband.com";

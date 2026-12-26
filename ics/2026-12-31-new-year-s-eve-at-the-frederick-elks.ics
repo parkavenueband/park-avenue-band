@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Park Avenue Band//Shows//EN
+BEGIN:VEVENT
+UID:2026-12-31-new-year-s-eve-at-the-frederick-elks@parkavenueband.com
+DTSTAMP:20261226T203933Z
+DTSTART:20270101T010000Z
+DTEND:20270101T053000Z
+SUMMARY:Park Avenue Band — New Year's Eve at the Frederick Elks
+LOCATION:New Year's Eve at the Frederick Elks\, 289 Willowdale Dr\, Frederick\, MD 21702
+DESCRIPTION:8pm – 12:30am — Park Avenue Band at New Year's Eve at the Frederick Elks\, Frederick\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+END:VCALENDAR

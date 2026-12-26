@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Park Avenue Band//Shows//EN
+BEGIN:VEVENT
+UID:2027-10-16-rockwell-brewery@parkavenueband.com
+DTSTAMP:20261226T203933Z
+DTSTART:20271016T230000Z
+DTEND:20271017T030000Z
+SUMMARY:Park Avenue Band — Rockwell Brewery
+LOCATION:Rockwell Brewery\, 8411 Broadband Dr\, Suite K\, Frederick\, MD 21701
+DESCRIPTION:7 – 11pm — Park Avenue Band at Rockwell Brewery\, Frederick\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+END:VCALENDAR
