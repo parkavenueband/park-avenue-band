@@ -93,8 +93,10 @@
   .nav-social a:hover svg{fill:var(--gold-bright);}
   /* Add to Calendar: the calendar-feed link, quieter than the nav
      text links — same weight, just the small calendar-plus icon
-     ahead of the words. */
-  .nav-sub{display:inline-flex; align-items:center; gap:6px;}
+     ahead of the words. Phones only (Brady, Dec 26, 2026): hidden
+     on desktop, where the webcal link does little; shown in the
+     ≤600px block below. */
+  .nav-sub{display:none; align-items:center; gap:6px;}
   .nav-sub svg{width:15px; height:15px; flex:none;}
 
   /* ---------- Hero ---------- */
@@ -315,6 +317,7 @@
     .topbar-inner{gap:10px;}
     nav{gap:14px;}
     nav a{font-size:0.88rem;}
+    .nav-sub{display:inline-flex;}
     #top{order:0;}
     .hero{display:contents;}
     .hero::before{display:none;}
