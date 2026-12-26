@@ -297,6 +297,42 @@
   .past-toggle button:hover{color:var(--gold-bright); border-color:var(--gold);}
   #past-list{margin-top:24px;}
   .show-list[hidden]{display:none;}
+
+  /* ---------- Mobile layout: compact header, shows first ---------- */
+  .mobile-hero-text{display:none;}
+  @media (max-width:600px){
+    body{display:flex; flex-direction:column;}
+    .topbar{order:0;}
+    #top{order:0;}
+    .hero{display:contents;}
+    .hero::before{display:none;}
+    .logo-frame{display:none;}
+    .mobile-hero-text{
+      display:block; order:1;
+      text-align:center;
+      padding:26px 24px 4px;
+    }
+    .mobile-name{
+      font-family:'Cinzel',serif; font-weight:600;
+      font-size:1.55rem; letter-spacing:0.05em;
+      line-height:1.2;
+      color:var(--gold-bright);
+    }
+    .mobile-tagline{
+      margin:6px 0 0;
+      font-size:0.95rem; color:var(--champagne-dim);
+    }
+    #shows{order:2; padding:22px 0 30px;}
+    #shows .section-head{margin-bottom:24px;}
+    #shows .section-head h2{font-size:1.35rem;}
+    .bio{
+      order:3;
+      margin:0 auto;
+      padding:6px 24px 40px;
+      text-align:center;
+    }
+    footer{order:4;}
+  }
 </style>
 </head>
 <body>
@@ -321,6 +357,10 @@
 
   <div id="top"></div>
   <section class="hero">
+    <div class="mobile-hero-text">
+      <div class="mobile-name">Park Avenue Band</div>
+      <p class="mobile-tagline">Motown, soul &amp; R&amp;B — Frederick, MD</p>
+    </div>
     <div class="logo-frame">
       <span class="corner tl"></span><span class="corner tr"></span>
       <span class="corner bl"></span><span class="corner br"></span>
