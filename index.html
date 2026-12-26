@@ -418,6 +418,9 @@
      note:    optional extra line under the city (e.g. cover charge)
      tickets: optional ticket URL — shows a Tickets link under the note
      special: add  special:true  for a one-off (holiday, reunion)
+     tbd:     add  tbd:true  when the date isn't set yet — the date
+              block shows "TBD" and the entry is left out of the
+              search-engine event data; use date only for sort order
    ============================================================ */
 const SHOWS = [
   { date:"2023-06-03", venue:"Honi Honi Bar", city:"Deep Creek Lake, MD", time:"1:30pm" },
@@ -483,10 +486,25 @@ const SHOWS = [
   { date:"2026-11-27", venue:"Cool Jerks Reunion — at Rockwell Brewery", city:"Frederick, MD", special:true },
   { date:"2026-12-21", venue:"Private Party", city:"" },
   { date:"2026-12-31", venue:"New Year's Eve at the Frederick Elks", city:"Frederick, MD", special:true, time:"8pm – 12:30am", tickets:"https://ticketor.com/entertainment684" },
+  { date:"2027-01-22", venue:"American Legion", city:"Ocean City, MD", time:"6 – 9pm" },
+  { date:"2027-02-19", venue:"American Legion", city:"Ocean City, MD", time:"6 – 9pm" },
+  { date:"2027-03-19", venue:"American Legion", city:"Ocean City, MD", time:"6 – 9pm" },
+  { date:"2027-04-30", venue:"American Legion", city:"Ocean City, MD", time:"6 – 9pm", note:"50's & 60's night" },
+  { date:"2027-06-24", venue:"American Legion", city:"Ocean City, MD", time:"7 – 10pm" },
   { date:"2027-06-25", venue:"Jolly Jellyfish Beach Club", city:"Ocean City, MD", time:"4 – 7pm" },
   { date:"2027-06-26", venue:"Coins Pub and Restaurant", city:"Ocean City, MD", time:"8 – 11pm" },
+  { date:"2027-07-04", venue:"Carroll County Farm Festival", city:"Westminster, MD", time:"6pm – fireworks" },
+  { date:"2027-07-16", venue:"American Legion", city:"Ocean City, MD", time:"7 – 10pm" },
+  { date:"2027-07-21", venue:"Pleasant Hill Carnival", city:"Hanover, PA", time:"7 – 10:30pm" },
   { date:"2027-07-23", venue:"Jolly Jellyfish Beach Club", city:"Ocean City, MD", time:"4 – 7pm" },
-  { date:"2027-08-28", venue:"Jolly Jellyfish Beach Club", city:"Ocean City, MD", time:"4 – 7pm" }
+  { date:"2027-08-21", venue:"Old Salty's Restaurant", city:"Fishing Creek, MD", time:"6 – 10pm" },
+  { date:"2027-08-27", venue:"American Legion", city:"Ocean City, MD", time:"7 – 10pm" },
+  { date:"2027-08-28", venue:"Coins Pub and Restaurant", city:"Ocean City, MD", time:"8 – 11pm" },
+  { date:"2027-09-11", venue:"American Legion", city:"Ocean City, MD", time:"7 – 10pm", tbd:true },
+  { date:"2027-10-08", venue:"American Legion", city:"Ocean City, MD", time:"6 – 9pm" },
+  { date:"2027-10-16", venue:"Rockwell Brewery", city:"Frederick, MD", time:"7 – 11pm" },
+  { date:"2027-11-12", venue:"American Legion", city:"Ocean City, MD", time:"6 – 9pm" },
+  { date:"2027-12-31", venue:"New Year's Eve at the American Legion", city:"Ocean City, MD", special:true }
 ];
 
 (function(){
@@ -505,8 +523,8 @@ const SHOWS = [
     const dt = new Date(y, m-1, d);
     const cls = ["show", s.special && "special", !s.time && "tba", past && "past"].filter(Boolean).join(" ");
     return '<div class="' + cls + '">'
-      + '<div class="show-date"><span class="dow">' + DOW[dt.getDay()] + '</span>'
-      + '<span class="num">' + MON[m-1] + " " + d + '</span>'
+      + '<div class="show-date"><span class="dow">' + (s.tbd ? MON[m-1] : DOW[dt.getDay()]) + '</span>'
+      + '<span class="num">' + (s.tbd ? "TBD" : MON[m-1] + " " + d) + '</span>'
       + '<span class="yr">' + y + '</span></div>'
       + '<div class="show-info"><div class="venue">' + esc(s.venue) + '</div>'
       + '<div class="city">' + esc(s.city) + '</div>'
@@ -528,7 +546,7 @@ const SHOWS = [
   if (upcoming.length){
     const tag = document.createElement("script");
     tag.type = "application/ld+json";
-    tag.textContent = JSON.stringify(upcoming.map(function(s){
+    tag.textContent = JSON.stringify(upcoming.filter(s => !s.tbd).map(function(s){
       const parts = s.city.split(",");
       return {
         "@context":"https://schema.org",
