@@ -91,6 +91,10 @@
   .nav-social a{border-bottom:none; padding:0; display:flex; align-items:center;}
   .nav-social svg{width:17px; height:17px; fill:var(--champagne); transition:fill .2s;}
   .nav-social a:hover svg{fill:var(--gold-bright);}
+  /* Subscribe: calendar-feed link, quieter than the nav text links —
+     same weight, just the small calendar-plus icon ahead of the word. */
+  .nav-sub{display:inline-flex; align-items:center; gap:6px;}
+  .nav-sub svg{width:15px; height:15px; flex:none;}
 
   /* ---------- Hero ---------- */
   .hero{
@@ -317,6 +321,13 @@
   @media (max-width:600px){
     body{display:flex; flex-direction:column;}
     .topbar{order:0;}
+    /* Top-bar fit on phones: with Subscribe added, the nav row
+       (Shows / Booking / Subscribe / social icons) measures
+       ~270px at these sizes — inside the 312px content width of
+       a 360px phone, so nothing wraps mid-row or crowds. */
+    .topbar-inner{gap:10px;}
+    nav{gap:16px;}
+    nav a{font-size:0.88rem;}
     #top{order:0;}
     .hero{display:contents;}
     .hero::before{display:none;}
@@ -357,6 +368,7 @@
       <nav>
         <a href="#shows">Shows</a>
         <a href="#booking">Booking</a>
+        <a class="nav-sub" href="webcal://www.parkavenueband.com/calendar.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.8h17"/><path d="M8 2.8V6M16 2.8V6"/><path d="M12 12.4v5.2M9.4 15h5.2"/></svg>Subscribe</a>
         <span class="nav-social">
           <a href="https://www.facebook.com/parkavenuefrederick/" target="_blank" rel="noopener" aria-label="Park Avenue Band on Facebook">
             <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg>
@@ -436,8 +448,10 @@
               block shows "TBD" and the entry is left out of the
               search-engine event data; use date only for sort order
    After any schedule change, regenerate the add-to-calendar
-   files in ics/ with generate-ics.js (kept with the site notes)
-   and commit them together with this file.
+   files — the per-show files in ics/ and the calendar.ics
+   subscribe feed the top bar links to — with generate-ics.js
+   (kept with the site notes) and commit them together with
+   this file.
    ============================================================ */
 const SHOWS = [
   { date:"2023-06-03", venue:"Honi Honi Bar", city:"Deep Creek Lake, MD", time:"1:30pm" },

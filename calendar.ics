@@ -1,0 +1,176 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Park Avenue Band//Shows//EN
+X-WR-CALNAME:Park Avenue Band
+BEGIN:VEVENT
+UID:2026-12-31-new-year-s-eve-at-the-frederick-elks@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270101T010000Z
+DTEND:20270101T053000Z
+SUMMARY:Park Avenue Band — New Year's Eve at the Frederick Elks
+LOCATION:New Year's Eve at the Frederick Elks\, 289 Willowdale Dr\, Frederick\, MD 21702
+DESCRIPTION:8pm – 12:30am — Park Avenue Band at New Year's Eve at the Frederick Elks\, Frederick\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-22-american-legion@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270122T230000Z
+DTEND:20270123T020000Z
+SUMMARY:Park Avenue Band — American Legion
+LOCATION:American Legion\, 2308 Philadelphia Ave\, Ocean City\, MD 21842
+DESCRIPTION:6 – 9pm — Park Avenue Band at American Legion\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-19-american-legion@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270219T230000Z
+DTEND:20270220T020000Z
+SUMMARY:Park Avenue Band — American Legion
+LOCATION:American Legion\, 2308 Philadelphia Ave\, Ocean City\, MD 21842
+DESCRIPTION:6 – 9pm — Park Avenue Band at American Legion\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-19-american-legion@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270319T220000Z
+DTEND:20270320T010000Z
+SUMMARY:Park Avenue Band — American Legion
+LOCATION:American Legion\, 2308 Philadelphia Ave\, Ocean City\, MD 21842
+DESCRIPTION:6 – 9pm — Park Avenue Band at American Legion\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-30-american-legion@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270430T220000Z
+DTEND:20270501T010000Z
+SUMMARY:Park Avenue Band — American Legion
+LOCATION:American Legion\, 2308 Philadelphia Ave\, Ocean City\, MD 21842
+DESCRIPTION:6 – 9pm — Park Avenue Band at American Legion\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-24-american-legion@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270624T230000Z
+DTEND:20270625T020000Z
+SUMMARY:Park Avenue Band — American Legion
+LOCATION:American Legion\, 2308 Philadelphia Ave\, Ocean City\, MD 21842
+DESCRIPTION:7 – 10pm — Park Avenue Band at American Legion\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-25-jolly-jellyfish-beach-club@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270625T200000Z
+DTEND:20270625T230000Z
+SUMMARY:Park Avenue Band — Jolly Jellyfish Beach Club
+LOCATION:Jolly Jellyfish Beach Club\, 9800 Coastal Hwy\, Ocean City\, MD 21842
+DESCRIPTION:4 – 7pm — Park Avenue Band at Jolly Jellyfish Beach Club\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-26-coins-pub-and-restaurant@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270627T000000Z
+DTEND:20270627T030000Z
+SUMMARY:Park Avenue Band — Coins Pub and Restaurant
+LOCATION:Coins Pub and Restaurant\, 2820 Philadelphia Ave\, Ocean City\, MD 21842
+DESCRIPTION:8 – 11pm — Park Avenue Band at Coins Pub and Restaurant\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-04-carroll-county-farm-festival@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270704T220000Z
+DTEND:20270705T010000Z
+SUMMARY:Park Avenue Band — Carroll County Farm Festival
+LOCATION:Carroll County Farm Festival\, 500 S Center St\, Westminster\, MD 21157
+DESCRIPTION:6pm – fireworks — Park Avenue Band at Carroll County Farm Festival\, Westminster\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-16-american-legion@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270716T230000Z
+DTEND:20270717T020000Z
+SUMMARY:Park Avenue Band — American Legion
+LOCATION:American Legion\, 2308 Philadelphia Ave\, Ocean City\, MD 21842
+DESCRIPTION:7 – 10pm — Park Avenue Band at American Legion\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-21-pleasant-hill-carnival@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270721T230000Z
+DTEND:20270722T023000Z
+SUMMARY:Park Avenue Band — Pleasant Hill Carnival
+LOCATION:Pleasant Hill Carnival\, 3003 Baltimore Pike\, Hanover\, PA 17331
+DESCRIPTION:7 – 10:30pm — Park Avenue Band at Pleasant Hill Carnival\, Hanover\, PA. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-23-jolly-jellyfish-beach-club@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270723T200000Z
+DTEND:20270723T230000Z
+SUMMARY:Park Avenue Band — Jolly Jellyfish Beach Club
+LOCATION:Jolly Jellyfish Beach Club\, 9800 Coastal Hwy\, Ocean City\, MD 21842
+DESCRIPTION:4 – 7pm — Park Avenue Band at Jolly Jellyfish Beach Club\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-21-old-salty-s-restaurant@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270821T220000Z
+DTEND:20270822T020000Z
+SUMMARY:Park Avenue Band — Old Salty's Restaurant
+LOCATION:Old Salty's Restaurant\, 2560 Hoopers Island Rd\, Fishing Creek\, MD 21634
+DESCRIPTION:6 – 10pm — Park Avenue Band at Old Salty's Restaurant\, Fishing Creek\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-27-american-legion@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270827T230000Z
+DTEND:20270828T020000Z
+SUMMARY:Park Avenue Band — American Legion
+LOCATION:American Legion\, 2308 Philadelphia Ave\, Ocean City\, MD 21842
+DESCRIPTION:7 – 10pm — Park Avenue Band at American Legion\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-28-coins-pub-and-restaurant@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20270829T000000Z
+DTEND:20270829T030000Z
+SUMMARY:Park Avenue Band — Coins Pub and Restaurant
+LOCATION:Coins Pub and Restaurant\, 2820 Philadelphia Ave\, Ocean City\, MD 21842
+DESCRIPTION:8 – 11pm — Park Avenue Band at Coins Pub and Restaurant\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-08-american-legion@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20271008T220000Z
+DTEND:20271009T010000Z
+SUMMARY:Park Avenue Band — American Legion
+LOCATION:American Legion\, 2308 Philadelphia Ave\, Ocean City\, MD 21842
+DESCRIPTION:6 – 9pm — Park Avenue Band at American Legion\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-16-rockwell-brewery@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20271016T230000Z
+DTEND:20271017T030000Z
+SUMMARY:Park Avenue Band — Rockwell Brewery
+LOCATION:Rockwell Brewery\, 8411 Broadband Dr\, Suite K\, Frederick\, MD 21701
+DESCRIPTION:7 – 11pm — Park Avenue Band at Rockwell Brewery\, Frederick\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-12-american-legion@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART:20271112T230000Z
+DTEND:20271113T020000Z
+SUMMARY:Park Avenue Band — American Legion
+LOCATION:American Legion\, 2308 Philadelphia Ave\, Ocean City\, MD 21842
+DESCRIPTION:6 – 9pm — Park Avenue Band at American Legion\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-31-new-year-s-eve-at-the-american-legion@parkavenueband.com
+DTSTAMP:20261226T205300Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Park Avenue Band — New Year's Eve at the American Legion
+LOCATION:New Year's Eve at the American Legion\, 2308 Philadelphia Ave\, Ocean City\, MD 21842
+DESCRIPTION:Park Avenue Band at New Year's Eve at the American Legion\, Ocean City\, MD. parkavenueband.com\nDates can change — check parkavenueband.com for the latest.
+END:VEVENT
+END:VCALENDAR
